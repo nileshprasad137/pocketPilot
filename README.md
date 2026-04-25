@@ -273,8 +273,7 @@ Pull requests are welcome. For major changes, open an issue first.
 Areas that could use help:
 - Web dashboard (Next.js)
 - Budget management UI
-- More bank email formats
-- Push notifications for anomalies
+- More AI agents 
 - Cost opimisation
 
 ---
