@@ -54,19 +54,35 @@
   <text x="195" y="496" font-size="11" fill="#2a7c6f" text-anchor="middle">Last full sync: today at 9:41 AM</text>
   <text x="195" y="512" font-size="11" fill="#2a7c6f" text-anchor="middle">XX emails scanned · XX new transactions</text>
 
-  <!-- Tab bar -->
+  <!-- Tab bar – Settings active -->
   <rect x="8" y="706" width="374" height="66" fill="#f5f2ec" stroke="#ddd8cc" stroke-width="1"/>
-  <text x="52"  y="730" font-size="18" text-anchor="middle" fill="#7a7a7a">⊞</text>
-  <text x="52"  y="746" font-size="10" fill="#7a7a7a" text-anchor="middle">Dashboard</text>
-  <text x="118" y="730" font-size="18" text-anchor="middle" fill="#7a7a7a">💬</text>
+  <!-- Dashboard: 2x2 grid -->
+  <rect x="43" y="712" width="8" height="8" rx="1" fill="#7a7a7a"/>
+  <rect x="53" y="712" width="8" height="8" rx="1" fill="#7a7a7a"/>
+  <rect x="43" y="722" width="8" height="8" rx="1" fill="#7a7a7a"/>
+  <rect x="53" y="722" width="8" height="8" rx="1" fill="#7a7a7a"/>
+  <text x="52" y="746" font-size="10" fill="#7a7a7a" text-anchor="middle">Dashboard</text>
+  <!-- Chat: speech bubble -->
+  <rect x="109" y="712" width="18" height="13" rx="3" fill="none" stroke="#7a7a7a" stroke-width="1.5"/>
+  <polygon points="113,725 113,730 118,725" fill="#7a7a7a"/>
   <text x="118" y="746" font-size="10" fill="#7a7a7a" text-anchor="middle">Chat</text>
-  <text x="195" y="730" font-size="18" text-anchor="middle" fill="#7a7a7a">🤖</text>
+  <!-- Agents: robot face -->
+  <rect x="187" y="712" width="16" height="13" rx="3" fill="none" stroke="#7a7a7a" stroke-width="1.5"/>
+  <circle cx="192" cy="718" r="1.5" fill="#7a7a7a"/>
+  <circle cx="198" cy="718" r="1.5" fill="#7a7a7a"/>
+  <line x1="191" y1="722" x2="199" y2="722" stroke="#7a7a7a" stroke-width="1.5"/>
   <text x="195" y="746" font-size="10" fill="#7a7a7a" text-anchor="middle">Agents</text>
-  <text x="272" y="730" font-size="18" text-anchor="middle" fill="#7a7a7a">≡</text>
+  <!-- Transactions: three lines -->
+  <line x1="263" y1="713" x2="281" y2="713" stroke="#7a7a7a" stroke-width="1.5"/>
+  <line x1="263" y1="720" x2="281" y2="720" stroke="#7a7a7a" stroke-width="1.5"/>
+  <line x1="263" y1="727" x2="281" y2="727" stroke="#7a7a7a" stroke-width="1.5"/>
   <text x="272" y="746" font-size="10" fill="#7a7a7a" text-anchor="middle">Transactions</text>
-  <text x="338" y="730" font-size="18" text-anchor="middle" fill="#c8502a">⚙</text>
+  <!-- Settings: sliders (active) -->
+  <line x1="329" y1="714" x2="347" y2="714" stroke="#c8502a" stroke-width="1.5"/>
+  <circle cx="335" cy="714" r="3" fill="#f5f2ec" stroke="#c8502a" stroke-width="1.5"/>
+  <line x1="329" y1="724" x2="347" y2="724" stroke="#c8502a" stroke-width="1.5"/>
+  <circle cx="341" cy="724" r="3" fill="#f5f2ec" stroke="#c8502a" stroke-width="1.5"/>
   <text x="338" y="746" font-size="10" fill="#c8502a" text-anchor="middle" font-weight="600">Settings</text>
-
   <!-- Bottom pill -->
   <rect x="155" y="760" width="80" height="5" rx="3" fill="#3a3a3a" opacity="0.3"/>
 </svg>

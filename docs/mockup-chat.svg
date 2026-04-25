@@ -1,71 +1,81 @@
 <svg width="390" height="780" viewBox="0 0 390 780" xmlns="http://www.w3.org/2000/svg" font-family="'Helvetica Neue', Arial, sans-serif">
   <!-- Phone shell -->
   <rect width="390" height="780" rx="40" fill="#1a1a1a"/>
-  <!-- Top cream header area -->
+  <!-- Cream header -->
   <rect x="8" y="8" width="374" height="120" rx="34" fill="#f5f2ec"/>
-  <rect x="8" y="100" width="374" height="30" fill="#f5f2ec"/>
+  <rect x="8" y="100" width="374" height="28" fill="#f5f2ec"/>
 
   <!-- Status bar -->
   <text x="30" y="42" font-size="13" fill="#3a3a3a" font-weight="600">9:41</text>
-  <text x="330" y="42" font-size="13" fill="#3a3a3a" text-anchor="middle">●●●</text>
+  <text x="330" y="42" font-size="13" fill="#3a3a3a" text-anchor="middle">...</text>
 
   <!-- Header -->
   <text x="24" y="80" font-size="22" fill="#0e0e0e" font-weight="700" font-style="italic">Ask PocketPilot</text>
   <text x="24" y="98" font-size="12" fill="#7a7a7a">AI-powered financial assistant</text>
 
   <!-- Dark chat panel -->
-  <rect x="8" y="118" width="374" height="620" rx="14" fill="#0e0e0e"/>
+  <rect x="8" y="118" width="374" height="582" rx="14" fill="#0e0e0e"/>
 
-  <!-- Bot bubble 1 -->
-  <rect x="24" y="138" width="240" height="52" rx="10" fill="rgba(255,255,255,0.08)"/>
-  <text x="36" y="157" font-size="12" fill="#d0d0d0">Hi! Ask me anything about your</text>
-  <text x="36" y="175" font-size="12" fill="#d0d0d0">finances — I know your real data.</text>
+  <!-- Bot welcome bubble -->
+  <rect x="24" y="136" width="330" height="52" rx="10" fill="rgba(255,255,255,0.08)"/>
+  <text x="36" y="157" font-size="12" fill="#d0d0d0">Hi! I'm your PocketPilot AI. Ask me</text>
+  <text x="36" y="175" font-size="12" fill="#d0d0d0">anything about your finances.</text>
 
-  <!-- User bubble 1 -->
-  <rect x="158" y="204" width="196" height="34" rx="10" fill="#c8502a"/>
-  <text x="174" y="226" font-size="12" fill="#fff">How much did I spend on</text>
-  <rect x="172" y="242" width="182" height="34" rx="10" fill="#c8502a"/>
-  <text x="188" y="264" font-size="12" fill="#fff">food this month?</text>
+  <!-- Starter prompt buttons -->
+  <rect x="16" y="502" width="358" height="40" rx="0" fill="rgba(255,255,255,0.05)"/>
+  <text x="28" y="527" font-size="12" fill="#aaa">How much did I spend this month?</text>
+  <text x="362" y="527" font-size="14" fill="#555" text-anchor="end">›</text>
+  <line x1="16" y1="542" x2="374" y2="542" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
 
-  <!-- Bot bubble 2 with chart -->
-  <rect x="24" y="290" width="300" height="168" rx="10" fill="rgba(255,255,255,0.08)"/>
-  <text x="36" y="310" font-size="12" fill="#d0d0d0">Food spend is <tspan font-weight="700" fill="#fff">₹XX,XXX</tspan> this month</text>
-  <text x="36" y="328" font-size="12" fill="#d0d0d0">(↑18% vs last month). One app</text>
-  <text x="36" y="346" font-size="12" fill="#d0d0d0">alone is <tspan fill="#fff" font-weight="700">43%</tspan> of your food spend.</text>
+  <rect x="16" y="542" width="358" height="40" rx="0" fill="rgba(255,255,255,0.05)"/>
+  <text x="28" y="567" font-size="12" fill="#aaa">What are my top spending categories?</text>
+  <text x="362" y="567" font-size="14" fill="#555" text-anchor="end">›</text>
+  <line x1="16" y1="582" x2="374" y2="582" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
 
-  <!-- Inline mini bar chart -->
-  <rect x="36" y="358" width="272" height="80" rx="7" fill="rgba(255,255,255,0.06)"/>
-  <!-- bars -->
-  <rect x="60"  y="408" width="36" height="16" rx="2" fill="#3a3a3a"/>
-  <rect x="116" y="395" width="36" height="29" rx="2" fill="#3a3a3a"/>
-  <rect x="172" y="378" width="36" height="46" rx="2" fill="#c8502a"/>
-  <!-- labels -->
-  <text x="78"  y="433" font-size="8" fill="#555" text-anchor="middle" font-family="monospace">Feb</text>
-  <text x="134" y="433" font-size="8" fill="#555" text-anchor="middle" font-family="monospace">Mar</text>
-  <text x="190" y="433" font-size="8" fill="#c8502a" text-anchor="middle" font-family="monospace">This month ↑</text>
+  <rect x="16" y="582" width="358" height="40" rx="0" fill="rgba(255,255,255,0.05)"/>
+  <text x="28" y="607" font-size="12" fill="#aaa">Show me unusual transactions</text>
+  <text x="362" y="607" font-size="14" fill="#555" text-anchor="end">›</text>
+  <line x1="16" y1="622" x2="374" y2="622" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
 
-  <!-- User bubble 2 -->
-  <rect x="178" y="472" width="176" height="34" rx="10" fill="#c8502a"/>
-  <text x="194" y="494" font-size="12" fill="#fff">What if I cut delivery</text>
-  <rect x="196" y="510" width="158" height="34" rx="10" fill="#c8502a"/>
-  <text x="212" y="532" font-size="12" fill="#fff">apps to 3x a week?</text>
+  <rect x="16" y="622" width="358" height="40" rx="0" fill="rgba(255,255,255,0.05)"/>
+  <text x="28" y="647" font-size="12" fill="#aaa">How does this month compare to last?</text>
+  <text x="362" y="647" font-size="14" fill="#555" text-anchor="end">›</text>
 
-  <!-- Bot bubble 3 -->
-  <rect x="24" y="558" width="310" height="90" rx="10" fill="rgba(255,255,255,0.08)"/>
-  <text x="36" y="578" font-size="12" fill="#d0d0d0">You'd save ~<tspan fill="#fff" font-weight="700">₹X,XXX/month</tspan> →</text>
-  <text x="36" y="596" font-size="12" fill="#d0d0d0"><tspan fill="#2a7c6f" font-weight="700">₹XX,XXX/year.</tspan> That's enough</text>
-  <text x="36" y="614" font-size="12" fill="#d0d0d0">for a vacation or 3 months of</text>
-  <text x="36" y="632" font-size="12" fill="#d0d0d0">SIP contributions.</text>
+  <!-- Input bar -->
+  <line x1="8" y1="664" x2="382" y2="664" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+  <rect x="16" y="670" width="316" height="36" rx="8" fill="rgba(255,255,255,0.07)"/>
+  <text x="28" y="692" font-size="12" fill="#444">Ask anything about your money...</text>
+  <rect x="342" y="670" width="36" height="36" rx="8" fill="#c8502a"/>
+  <text x="360" y="693" font-size="16" fill="#fff" text-anchor="middle">›</text>
 
-  <!-- Input row -->
-  <rect x="8" y="700" width="374" height="52" fill="#0e0e0e"/>
-  <rect x="8" y="695" width="374" height="1" fill="rgba(255,255,255,0.07)"/>
-  <rect x="20" y="706" width="310" height="36" rx="7" fill="rgba(255,255,255,0.07)"/>
-  <text x="36" y="729" font-size="12" fill="#444">Ask about your money…</text>
-  <rect x="340" y="706" width="30" height="30" rx="7" fill="#c8502a"/>
-  <text x="355" y="726" font-size="14" fill="#fff" text-anchor="middle">→</text>
-
-  <!-- Bottom pill -->
-  <rect x="8" y="738" width="374" height="34" rx="0" fill="#0e0e0e"/>
-  <rect x="155" y="750" width="80" height="5" rx="3" fill="#ffffff" opacity="0.15"/>
+  <!-- Tab bar – Chat active -->
+  <rect x="8" y="706" width="374" height="66" fill="#f5f2ec" stroke="#ddd8cc" stroke-width="1"/>
+  <!-- Dashboard: 2x2 grid -->
+  <rect x="43" y="712" width="8" height="8" rx="1" fill="#7a7a7a"/>
+  <rect x="53" y="712" width="8" height="8" rx="1" fill="#7a7a7a"/>
+  <rect x="43" y="722" width="8" height="8" rx="1" fill="#7a7a7a"/>
+  <rect x="53" y="722" width="8" height="8" rx="1" fill="#7a7a7a"/>
+  <text x="52" y="746" font-size="10" fill="#7a7a7a" text-anchor="middle">Dashboard</text>
+  <!-- Chat: speech bubble (active) -->
+  <rect x="109" y="712" width="18" height="13" rx="3" fill="none" stroke="#c8502a" stroke-width="1.5"/>
+  <polygon points="113,725 113,730 118,725" fill="#c8502a"/>
+  <text x="118" y="746" font-size="10" fill="#c8502a" text-anchor="middle" font-weight="600">Chat</text>
+  <!-- Agents: robot face -->
+  <rect x="187" y="712" width="16" height="13" rx="3" fill="none" stroke="#7a7a7a" stroke-width="1.5"/>
+  <circle cx="192" cy="718" r="1.5" fill="#7a7a7a"/>
+  <circle cx="198" cy="718" r="1.5" fill="#7a7a7a"/>
+  <line x1="191" y1="722" x2="199" y2="722" stroke="#7a7a7a" stroke-width="1.5"/>
+  <text x="195" y="746" font-size="10" fill="#7a7a7a" text-anchor="middle">Agents</text>
+  <!-- Transactions: three lines -->
+  <line x1="263" y1="713" x2="281" y2="713" stroke="#7a7a7a" stroke-width="1.5"/>
+  <line x1="263" y1="720" x2="281" y2="720" stroke="#7a7a7a" stroke-width="1.5"/>
+  <line x1="263" y1="727" x2="281" y2="727" stroke="#7a7a7a" stroke-width="1.5"/>
+  <text x="272" y="746" font-size="10" fill="#7a7a7a" text-anchor="middle">Transactions</text>
+  <!-- Settings: sliders -->
+  <line x1="329" y1="714" x2="347" y2="714" stroke="#7a7a7a" stroke-width="1.5"/>
+  <circle cx="335" cy="714" r="3" fill="#f5f2ec" stroke="#7a7a7a" stroke-width="1.5"/>
+  <line x1="329" y1="724" x2="347" y2="724" stroke="#7a7a7a" stroke-width="1.5"/>
+  <circle cx="341" cy="724" r="3" fill="#f5f2ec" stroke="#7a7a7a" stroke-width="1.5"/>
+  <text x="338" y="746" font-size="10" fill="#7a7a7a" text-anchor="middle">Settings</text>
+  <rect x="155" y="760" width="80" height="5" rx="3" fill="#3a3a3a" opacity="0.3"/>
 </svg>

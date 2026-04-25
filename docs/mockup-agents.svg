@@ -1,0 +1,92 @@
+<svg width="390" height="780" viewBox="0 0 390 780" xmlns="http://www.w3.org/2000/svg" font-family="'Helvetica Neue', Arial, sans-serif">
+  <rect width="390" height="780" rx="40" fill="#1a1a1a"/>
+  <rect x="8" y="8" width="374" height="764" rx="34" fill="#f5f2ec"/>
+
+  <!-- Status bar -->
+  <text x="30" y="42" font-size="13" fill="#3a3a3a" font-weight="600">9:41</text>
+  <text x="330" y="42" font-size="13" fill="#3a3a3a" text-anchor="middle">...</text>
+
+  <!-- Header -->
+  <text x="24" y="80" font-size="22" fill="#0e0e0e" font-weight="700" font-style="italic">AI Agents</text>
+  <text x="24" y="98" font-size="12" fill="#7a7a7a">Background analysis, always running</text>
+
+  <!-- AGENTS section -->
+  <text x="24" y="128" font-size="11" fill="#7a7a7a" font-weight="600" letter-spacing="0.5">AGENTS</text>
+
+  <!-- Agent 1: Anomaly Detector (live) -->
+  <rect x="24" y="136" width="338" height="68" rx="14" fill="#fff" stroke="#ddd8cc" stroke-width="1"/>
+  <circle cx="48" cy="170" r="8" fill="rgba(42,124,111,0.15)"/>
+  <circle cx="48" cy="170" r="4" fill="#2a7c6f"/>
+  <text x="66" y="162" font-size="13" fill="#0e0e0e" font-weight="600">Anomaly Detector</text>
+  <text x="66" y="179" font-size="11" fill="#7a7a7a">Every new transaction</text>
+  <rect x="288" y="155" width="62" height="22" rx="11" fill="rgba(42,124,111,0.12)"/>
+  <text x="319" y="170" font-size="10" fill="#2a7c6f" text-anchor="middle" font-weight="600">Active</text>
+
+  <!-- Agent 2: Weekly Digest (scheduled) -->
+  <rect x="24" y="212" width="338" height="68" rx="14" fill="#fff" stroke="#ddd8cc" stroke-width="1"/>
+  <circle cx="48" cy="246" r="8" fill="rgba(184,154,74,0.15)"/>
+  <circle cx="48" cy="246" r="4" fill="#b89a4a"/>
+  <text x="66" y="238" font-size="13" fill="#0e0e0e" font-weight="600">Weekly Digest</text>
+  <text x="66" y="255" font-size="11" fill="#7a7a7a">Sundays, 9 AM IST</text>
+  <rect x="278" y="231" width="72" height="22" rx="11" fill="rgba(184,154,74,0.12)"/>
+  <text x="314" y="246" font-size="10" fill="#b89a4a" text-anchor="middle" font-weight="600">Next: Sun</text>
+
+  <!-- Agent 3: Monthly Review (scheduled) -->
+  <rect x="24" y="288" width="338" height="68" rx="14" fill="#fff" stroke="#ddd8cc" stroke-width="1"/>
+  <circle cx="48" cy="322" r="8" fill="rgba(184,154,74,0.15)"/>
+  <circle cx="48" cy="322" r="4" fill="#b89a4a"/>
+  <text x="66" y="314" font-size="13" fill="#0e0e0e" font-weight="600">Monthly Review</text>
+  <text x="66" y="331" font-size="11" fill="#7a7a7a">1st of month, 8 AM IST</text>
+  <rect x="272" y="307" width="78" height="22" rx="11" fill="rgba(184,154,74,0.12)"/>
+  <text x="311" y="322" font-size="10" fill="#b89a4a" text-anchor="middle" font-weight="600">Next: May 1</text>
+
+  <!-- INSIGHTS section -->
+  <text x="24" y="384" font-size="11" fill="#7a7a7a" font-weight="600" letter-spacing="0.5">LATEST INSIGHTS</text>
+
+  <!-- Insight 1: anomaly (gold) -->
+  <rect x="24" y="392" width="338" height="84" rx="14" fill="#f5edda" stroke="rgba(184,154,74,0.3)" stroke-width="1"/>
+  <rect x="24" y="392" width="4" height="84" rx="2" fill="#b89a4a"/>
+  <text x="40" y="412" font-size="11" fill="#b89a4a" font-weight="600">Anomaly Detector · 2 hours ago</text>
+  <text x="40" y="432" font-size="12" fill="#3a3a3a">Amazon spend is XX% above your</text>
+  <text x="40" y="450" font-size="12" fill="#3a3a3a">monthly average. Check recent orders.</text>
+  <text x="40" y="468" font-size="10" fill="#7a7a7a">Apr 26, 9:41 AM</text>
+
+  <!-- Insight 2: weekly (teal) -->
+  <rect x="24" y="484" width="338" height="84" rx="14" fill="rgba(42,124,111,0.08)" stroke="rgba(42,124,111,0.2)" stroke-width="1"/>
+  <rect x="24" y="484" width="4" height="84" rx="2" fill="#2a7c6f"/>
+  <text x="40" y="504" font-size="11" fill="#2a7c6f" font-weight="600">Weekly Digest · Apr 20</text>
+  <text x="40" y="524" font-size="12" fill="#3a3a3a">Good week! Food spend was XX%</text>
+  <text x="40" y="542" font-size="12" fill="#3a3a3a">below your weekly average.</text>
+  <text x="40" y="560" font-size="10" fill="#7a7a7a">Week of Apr 14 - 20</text>
+
+  <!-- Tab bar – Agents active -->
+  <rect x="8" y="706" width="374" height="66" fill="#f5f2ec" stroke="#ddd8cc" stroke-width="1"/>
+  <!-- Dashboard: 2x2 grid -->
+  <rect x="43" y="712" width="8" height="8" rx="1" fill="#7a7a7a"/>
+  <rect x="53" y="712" width="8" height="8" rx="1" fill="#7a7a7a"/>
+  <rect x="43" y="722" width="8" height="8" rx="1" fill="#7a7a7a"/>
+  <rect x="53" y="722" width="8" height="8" rx="1" fill="#7a7a7a"/>
+  <text x="52" y="746" font-size="10" fill="#7a7a7a" text-anchor="middle">Dashboard</text>
+  <!-- Chat: speech bubble -->
+  <rect x="109" y="712" width="18" height="13" rx="3" fill="none" stroke="#7a7a7a" stroke-width="1.5"/>
+  <polygon points="113,725 113,730 118,725" fill="#7a7a7a"/>
+  <text x="118" y="746" font-size="10" fill="#7a7a7a" text-anchor="middle">Chat</text>
+  <!-- Agents: robot face (active) -->
+  <rect x="187" y="712" width="16" height="13" rx="3" fill="none" stroke="#c8502a" stroke-width="1.5"/>
+  <circle cx="192" cy="718" r="1.5" fill="#c8502a"/>
+  <circle cx="198" cy="718" r="1.5" fill="#c8502a"/>
+  <line x1="191" y1="722" x2="199" y2="722" stroke="#c8502a" stroke-width="1.5"/>
+  <text x="195" y="746" font-size="10" fill="#c8502a" text-anchor="middle" font-weight="600">Agents</text>
+  <!-- Transactions: three lines -->
+  <line x1="263" y1="713" x2="281" y2="713" stroke="#7a7a7a" stroke-width="1.5"/>
+  <line x1="263" y1="720" x2="281" y2="720" stroke="#7a7a7a" stroke-width="1.5"/>
+  <line x1="263" y1="727" x2="281" y2="727" stroke="#7a7a7a" stroke-width="1.5"/>
+  <text x="272" y="746" font-size="10" fill="#7a7a7a" text-anchor="middle">Transactions</text>
+  <!-- Settings: sliders -->
+  <line x1="329" y1="714" x2="347" y2="714" stroke="#7a7a7a" stroke-width="1.5"/>
+  <circle cx="335" cy="714" r="3" fill="#f5f2ec" stroke="#7a7a7a" stroke-width="1.5"/>
+  <line x1="329" y1="724" x2="347" y2="724" stroke="#7a7a7a" stroke-width="1.5"/>
+  <circle cx="341" cy="724" r="3" fill="#f5f2ec" stroke="#7a7a7a" stroke-width="1.5"/>
+  <text x="338" y="746" font-size="10" fill="#7a7a7a" text-anchor="middle">Settings</text>
+  <rect x="155" y="760" width="80" height="5" rx="3" fill="#3a3a3a" opacity="0.3"/>
+</svg>
