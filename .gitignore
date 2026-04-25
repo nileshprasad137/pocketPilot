@@ -1,0 +1,65 @@
+# ── Python ──────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.venv/
+venv/
+env/
+.env
+!.env.example
+
+# ── Secrets / credentials ───────────────────────────────────
+*.json
+!package.json
+!package-lock.json
+!tsconfig.json
+!app.json
+!babel.config.js
+google_credentials.json
+client_secret*.json
+
+# ── Node / Expo ─────────────────────────────────────────────
+node_modules/
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# ── Mobile env ──────────────────────────────────────────────
+apps/mobile/.env
+!apps/mobile/.env.example
+
+# ── Backend env ─────────────────────────────────────────────
+backend/.env
+!backend/.env.example
+
+# ── OS ──────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDE ─────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── Logs ────────────────────────────────────────────────────
+*.log
+logs/
+npm-debug.log*
+
+# ── Test / coverage ─────────────────────────────────────────
+.coverage
+htmlcov/
+.pytest_cache/
+
+# ── Claude Code internal ─────────────────────────────────────
+.claude/

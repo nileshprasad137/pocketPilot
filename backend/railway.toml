@@ -1,0 +1,21 @@
+[build]
+builder = "NIXPACKS"
+
+[deploy]
+startCommand = "uvicorn main:app --host 0.0.0.0 --port $PORT"
+restartPolicyType = "ON_FAILURE"
+
+[[deploy.cronJobs]]
+name = "gmail-sync"
+schedule = "0 * * * *"
+command = "python -c \"from jobs import run_gmail_sync_all; run_gmail_sync_all()\""
+
+[[deploy.cronJobs]]
+name = "weekly-digest"
+schedule = "30 3 * * 0"
+command = "python -c \"from jobs import run_weekly_digest_all; run_weekly_digest_all()\""
+
+[[deploy.cronJobs]]
+name = "monthly-review"
+schedule = "0 2 1 * *"
+command = "python -c \"from jobs import run_monthly_review_all; run_monthly_review_all()\""
