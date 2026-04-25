@@ -1,0 +1,72 @@
+<svg width="390" height="780" viewBox="0 0 390 780" xmlns="http://www.w3.org/2000/svg" font-family="'Helvetica Neue', Arial, sans-serif">
+  <!-- Phone shell -->
+  <rect width="390" height="780" rx="40" fill="#1a1a1a"/>
+  <rect x="8" y="8" width="374" height="764" rx="34" fill="#f5f2ec"/>
+
+  <!-- Status bar -->
+  <text x="30" y="42" font-size="13" fill="#3a3a3a" font-weight="600">9:41</text>
+  <text x="330" y="42" font-size="13" fill="#3a3a3a" text-anchor="middle">●●●</text>
+
+  <!-- Header -->
+  <text x="24" y="80" font-size="22" fill="#0e0e0e" font-weight="700" font-style="italic">Settings</text>
+  <text x="24" y="98" font-size="12" fill="#7a7a7a">Manage accounts &amp; sync</text>
+
+  <!-- ── CONNECTED ACCOUNTS ── -->
+  <text x="24" y="132" font-size="11" fill="#7a7a7a" font-weight="600" letter-spacing="0.5">CONNECTED ACCOUNTS</text>
+
+  <!-- Card -->
+  <rect x="24" y="142" width="338" height="178" rx="14" fill="#fff" stroke="#ddd8cc" stroke-width="1"/>
+
+  <!-- Account 1 -->
+  <circle cx="58" cy="178" r="22" fill="#c8502a"/>
+  <text x="58" y="184" font-size="16" fill="#fff" text-anchor="middle" font-weight="700">N</text>
+  <text x="92" y="173" font-size="12" fill="#0e0e0e" font-weight="500">ni*****@gmail.com</text>
+  <text x="92" y="189" font-size="10" fill="#2a7c6f">● Synced 2 hours ago</text>
+  <rect x="284" y="164" width="62" height="28" rx="6" fill="#f5f2ec" stroke="#ddd8cc" stroke-width="1"/>
+  <text x="315" y="182" font-size="11" fill="#3a3a3a" text-anchor="middle" font-weight="500">Sync</text>
+
+  <line x1="38" y1="212" x2="350" y2="212" stroke="#ede9e0" stroke-width="1"/>
+
+  <!-- Account 2 -->
+  <circle cx="58" cy="248" r="22" fill="#2a7c6f"/>
+  <text x="58" y="254" font-size="16" fill="#fff" text-anchor="middle" font-weight="700">W</text>
+  <text x="92" y="243" font-size="12" fill="#0e0e0e" font-weight="500">wo*****@gmail.com</text>
+  <text x="92" y="259" font-size="10" fill="#7a7a7a">● Synced yesterday</text>
+  <rect x="284" y="234" width="62" height="28" rx="6" fill="#f5f2ec" stroke="#ddd8cc" stroke-width="1"/>
+  <text x="315" y="252" font-size="11" fill="#3a3a3a" text-anchor="middle" font-weight="500">Sync</text>
+
+  <line x1="38" y1="280" x2="350" y2="280" stroke="#ede9e0" stroke-width="1"/>
+
+  <!-- Add account -->
+  <text x="195" y="306" font-size="12" fill="#c8502a" text-anchor="middle" font-weight="500">＋ Add Gmail account</text>
+
+  <!-- ── SYNC ACTIONS ── -->
+  <text x="24" y="348" font-size="11" fill="#7a7a7a" font-weight="600" letter-spacing="0.5">SYNC</text>
+
+  <rect x="24" y="358" width="338" height="46" rx="10" fill="#c8502a"/>
+  <text x="195" y="386" font-size="13" fill="#fff" text-anchor="middle" font-weight="600">Sync all accounts</text>
+
+  <rect x="24" y="414" width="338" height="46" rx="10" fill="transparent" stroke="#ddd8cc" stroke-width="1"/>
+  <text x="195" y="442" font-size="13" fill="#7a7a7a" text-anchor="middle">Force re-sync</text>
+
+  <!-- Status banner -->
+  <rect x="24" y="476" width="338" height="46" rx="10" fill="rgba(42,124,111,0.08)" stroke="rgba(42,124,111,0.25)" stroke-width="1"/>
+  <text x="195" y="496" font-size="11" fill="#2a7c6f" text-anchor="middle">Last full sync: today at 9:41 AM</text>
+  <text x="195" y="512" font-size="11" fill="#2a7c6f" text-anchor="middle">XX emails scanned · XX new transactions</text>
+
+  <!-- Tab bar -->
+  <rect x="8" y="706" width="374" height="66" fill="#f5f2ec" stroke="#ddd8cc" stroke-width="1"/>
+  <text x="52"  y="730" font-size="18" text-anchor="middle" fill="#7a7a7a">⊞</text>
+  <text x="52"  y="746" font-size="10" fill="#7a7a7a" text-anchor="middle">Dashboard</text>
+  <text x="118" y="730" font-size="18" text-anchor="middle" fill="#7a7a7a">💬</text>
+  <text x="118" y="746" font-size="10" fill="#7a7a7a" text-anchor="middle">Chat</text>
+  <text x="195" y="730" font-size="18" text-anchor="middle" fill="#7a7a7a">🤖</text>
+  <text x="195" y="746" font-size="10" fill="#7a7a7a" text-anchor="middle">Agents</text>
+  <text x="272" y="730" font-size="18" text-anchor="middle" fill="#7a7a7a">≡</text>
+  <text x="272" y="746" font-size="10" fill="#7a7a7a" text-anchor="middle">Transactions</text>
+  <text x="338" y="730" font-size="18" text-anchor="middle" fill="#c8502a">⚙</text>
+  <text x="338" y="746" font-size="10" fill="#c8502a" text-anchor="middle" font-weight="600">Settings</text>
+
+  <!-- Bottom pill -->
+  <rect x="155" y="760" width="80" height="5" rx="3" fill="#3a3a3a" opacity="0.3"/>
+</svg>

@@ -57,12 +57,14 @@ create table agent_insights (
 
 -- ── GMAIL TOKENS ─────────────────────────────────────────────
 create table gmail_tokens (
-  user_id       uuid primary key references auth.users(id) on delete cascade,
+  user_id       uuid references auth.users(id) on delete cascade,
+  email         text not null default '',
   access_token  text,
   refresh_token text not null,
   token_expiry  timestamptz,
   last_sync     timestamptz,
-  updated_at    timestamptz default now()
+  updated_at    timestamptz default now(),
+  primary key (user_id, email)
 );
 
 -- ── ROW LEVEL SECURITY ───────────────────────────────────────

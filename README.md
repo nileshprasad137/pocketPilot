@@ -9,11 +9,7 @@ Gmail → Parse → Supabase → Chat UI (Expo)
 ## Screenshots
 
 <p align="center">
-  <img src="docs/mockup-dashboard.svg" width="260" alt="Dashboard" />
-  &nbsp;&nbsp;
-  <img src="docs/mockup-chat.svg" width="260" alt="Chat" />
-  &nbsp;&nbsp;
-  <img src="docs/mockup-chat-goa.svg" width="260" alt="Trip cost breakdown" />
+  <img src="docs/mockup-demo.gif" width="320" alt="PocketPilot — Dashboard, Chat, Trip breakdown, Settings" />
 </p>
 
 ---
@@ -93,14 +89,6 @@ pip install -r requirements.txt
 ### 2. Set up the database
 
 Open your Supabase project → SQL Editor → paste and run `supabase/schema.sql`.
-
-Then run this migration to enable multi-Gmail support:
-
-```sql
-alter table gmail_tokens add column if not exists email text not null default '';
-alter table gmail_tokens drop constraint if exists gmail_tokens_pkey;
-alter table gmail_tokens add primary key (user_id, email);
-```
 
 ### 3. Configure environment variables
 
