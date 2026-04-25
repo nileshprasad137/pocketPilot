@@ -6,6 +6,18 @@ An open-source AI-native personal finance help desk. Connect your Gmail, and Poc
 Gmail → Parse → Supabase → Chat UI (Expo)
 ```
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/mockup-dashboard.svg" width="260" alt="Dashboard" />
+  &nbsp;&nbsp;
+  <img src="docs/mockup-chat.svg" width="260" alt="Chat" />
+  &nbsp;&nbsp;
+  <img src="docs/mockup-chat-goa.svg" width="260" alt="Trip cost breakdown" />
+</p>
+
+---
+
 ## What it does
 
 - **Auto-imports transactions** from any bank email (HDFC, ICICI, SBI, Axis, DCB, Kotak, and more)

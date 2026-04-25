@@ -1,0 +1,71 @@
+<svg width="390" height="780" viewBox="0 0 390 780" xmlns="http://www.w3.org/2000/svg" font-family="'Helvetica Neue', Arial, sans-serif">
+  <!-- Phone shell -->
+  <rect width="390" height="780" rx="40" fill="#1a1a1a"/>
+  <!-- Top cream header area -->
+  <rect x="8" y="8" width="374" height="120" rx="34" fill="#f5f2ec"/>
+  <rect x="8" y="100" width="374" height="30" fill="#f5f2ec"/>
+
+  <!-- Status bar -->
+  <text x="30" y="42" font-size="13" fill="#3a3a3a" font-weight="600">9:41</text>
+  <text x="330" y="42" font-size="13" fill="#3a3a3a" text-anchor="middle">●●●</text>
+
+  <!-- Header -->
+  <text x="24" y="80" font-size="22" fill="#0e0e0e" font-weight="700" font-style="italic">Ask PocketPilot</text>
+  <text x="24" y="98" font-size="12" fill="#7a7a7a">AI-powered financial assistant</text>
+
+  <!-- Dark chat panel -->
+  <rect x="8" y="118" width="374" height="620" rx="14" fill="#0e0e0e"/>
+
+  <!-- Bot bubble 1 -->
+  <rect x="24" y="138" width="240" height="52" rx="10" fill="rgba(255,255,255,0.08)"/>
+  <text x="36" y="157" font-size="12" fill="#d0d0d0">Hi! Ask me anything about your</text>
+  <text x="36" y="175" font-size="12" fill="#d0d0d0">finances — I know your real data.</text>
+
+  <!-- User bubble 1 -->
+  <rect x="158" y="204" width="196" height="34" rx="10" fill="#c8502a"/>
+  <text x="174" y="226" font-size="12" fill="#fff">How much did I spend on</text>
+  <rect x="172" y="242" width="182" height="34" rx="10" fill="#c8502a"/>
+  <text x="188" y="264" font-size="12" fill="#fff">food this month?</text>
+
+  <!-- Bot bubble 2 with chart -->
+  <rect x="24" y="290" width="300" height="168" rx="10" fill="rgba(255,255,255,0.08)"/>
+  <text x="36" y="310" font-size="12" fill="#d0d0d0">Food spend is <tspan font-weight="700" fill="#fff">₹XX,XXX</tspan> this month</text>
+  <text x="36" y="328" font-size="12" fill="#d0d0d0">(↑18% vs last month). One app</text>
+  <text x="36" y="346" font-size="12" fill="#d0d0d0">alone is <tspan fill="#fff" font-weight="700">43%</tspan> of your food spend.</text>
+
+  <!-- Inline mini bar chart -->
+  <rect x="36" y="358" width="272" height="80" rx="7" fill="rgba(255,255,255,0.06)"/>
+  <!-- bars -->
+  <rect x="60"  y="408" width="36" height="16" rx="2" fill="#3a3a3a"/>
+  <rect x="116" y="395" width="36" height="29" rx="2" fill="#3a3a3a"/>
+  <rect x="172" y="378" width="36" height="46" rx="2" fill="#c8502a"/>
+  <!-- labels -->
+  <text x="78"  y="433" font-size="8" fill="#555" text-anchor="middle" font-family="monospace">Feb</text>
+  <text x="134" y="433" font-size="8" fill="#555" text-anchor="middle" font-family="monospace">Mar</text>
+  <text x="190" y="433" font-size="8" fill="#c8502a" text-anchor="middle" font-family="monospace">This month ↑</text>
+
+  <!-- User bubble 2 -->
+  <rect x="178" y="472" width="176" height="34" rx="10" fill="#c8502a"/>
+  <text x="194" y="494" font-size="12" fill="#fff">What if I cut delivery</text>
+  <rect x="196" y="510" width="158" height="34" rx="10" fill="#c8502a"/>
+  <text x="212" y="532" font-size="12" fill="#fff">apps to 3x a week?</text>
+
+  <!-- Bot bubble 3 -->
+  <rect x="24" y="558" width="310" height="90" rx="10" fill="rgba(255,255,255,0.08)"/>
+  <text x="36" y="578" font-size="12" fill="#d0d0d0">You'd save ~<tspan fill="#fff" font-weight="700">₹X,XXX/month</tspan> →</text>
+  <text x="36" y="596" font-size="12" fill="#d0d0d0"><tspan fill="#2a7c6f" font-weight="700">₹XX,XXX/year.</tspan> That's enough</text>
+  <text x="36" y="614" font-size="12" fill="#d0d0d0">for a vacation or 3 months of</text>
+  <text x="36" y="632" font-size="12" fill="#d0d0d0">SIP contributions.</text>
+
+  <!-- Input row -->
+  <rect x="8" y="700" width="374" height="52" fill="#0e0e0e"/>
+  <rect x="8" y="695" width="374" height="1" fill="rgba(255,255,255,0.07)"/>
+  <rect x="20" y="706" width="310" height="36" rx="7" fill="rgba(255,255,255,0.07)"/>
+  <text x="36" y="729" font-size="12" fill="#444">Ask about your money…</text>
+  <rect x="340" y="706" width="30" height="30" rx="7" fill="#c8502a"/>
+  <text x="355" y="726" font-size="14" fill="#fff" text-anchor="middle">→</text>
+
+  <!-- Bottom pill -->
+  <rect x="8" y="738" width="374" height="34" rx="0" fill="#0e0e0e"/>
+  <rect x="155" y="750" width="80" height="5" rx="3" fill="#ffffff" opacity="0.15"/>
+</svg>
