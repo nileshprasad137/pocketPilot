@@ -105,7 +105,6 @@ SUPABASE_SERVICE_ROLE_KEY=eyJ...
 GMAIL_CLIENT_ID=xxxxxxxxxxxx.apps.googleusercontent.com
 GMAIL_CLIENT_SECRET=GOCSPX-...
 GMAIL_REDIRECT_URI=http://localhost:8000/gmail/callback
-OPENAI_API_KEY=sk-...          # optional — only needed for voice transcription
 ```
 
 ### 4. Google Cloud / Gmail API
@@ -227,8 +226,6 @@ GET  /analytics/summary/:user_id  → Monthly summary
 GET  /analytics/trends/:user_id   → Spending trends
 GET  /analytics/insights/:user_id → Agent insights
 POST /chat/                       → Chat message
-POST /chat/transcribe             → Voice → text (multipart audio, needs OPENAI_API_KEY)
-POST /statements/upload           → PDF statement import (multipart PDF)
 GET  /transactions/:user_id       → List transactions
 POST /transactions/               → Create transaction
 ```
@@ -264,11 +261,8 @@ Pull requests are welcome. For major changes, open an issue first.
 Areas that could use help:
 - Web dashboard (Next.js)
 - Budget management UI
-- More AI agents
-- Cost optimisation
-- **Equity / investment tracking** — mutual funds, stocks, FD interest; net worth dashboard
-- Scanned PDF support (OCR for image-based bank statements)
-- Multi-currency support
+- More AI agents 
+- Cost opimisation
 
 ---
 

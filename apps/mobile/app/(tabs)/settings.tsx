@@ -8,12 +8,10 @@ import {
   ScrollView,
   StyleSheet,
   Text,
-  TextInput,
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import * as DocumentPicker from 'expo-document-picker';
-import { getGmailAuthUrl, getGmailStatus, syncGmail, uploadStatement, GmailAccount, USER_ID } from '@/lib/api';
+import { getGmailAuthUrl, getGmailStatus, syncGmail, GmailAccount, USER_ID } from '@/lib/api';
 import { colors, radius, spacing } from '@/lib/theme';
 
 function timeSince(iso: string | null): string {
@@ -60,9 +58,6 @@ export default function SettingsScreen() {
   const [syncing, setSyncing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [syncResult, setSyncResult] = useState<string | null>(null);
-  const [uploading, setUploading] = useState(false);
-  const [uploadResult, setUploadResult] = useState<string | null>(null);
-  const [bankName, setBankName] = useState('');
 
   const load = useCallback(async () => {
     try {
@@ -104,29 +99,6 @@ export default function SettingsScreen() {
       setSyncing(false);
     }
   }, [load]);
-
-  const handleUploadStatement = useCallback(async () => {
-    const result = await DocumentPicker.getDocumentAsync({
-      type: 'application/pdf',
-      copyToCacheDirectory: true,
-    });
-    if (result.canceled || !result.assets?.[0]) return;
-    const { uri } = result.assets[0];
-
-    setUploading(true);
-    setUploadResult(null);
-    try {
-      const res = await uploadStatement(uri, bankName.trim());
-      setUploadResult(
-        `Imported ${res.imported} transaction${res.imported !== 1 ? 's' : ''}` +
-        (res.duplicates > 0 ? ` · ${res.duplicates} duplicate${res.duplicates !== 1 ? 's' : ''} skipped` : '')
-      );
-    } catch (e: unknown) {
-      setUploadResult(e instanceof Error ? e.message : 'Upload failed');
-    } finally {
-      setUploading(false);
-    }
-  }, [bankName]);
 
   const handleForceSyncPrompt = useCallback(() => {
     Alert.alert(
@@ -228,38 +200,6 @@ export default function SettingsScreen() {
           </View>
         )}
 
-        {/* Statement import */}
-        <View style={styles.section}>
-          <Text style={styles.sectionLabel}>Import statement (PDF)</Text>
-          <Text style={styles.sectionSub}>
-            For banks that don't send email alerts (HSBC, some credit cards). Duplicates are skipped automatically.
-          </Text>
-          <TextInput
-            style={styles.bankInput}
-            placeholder="Bank name (e.g. HSBC, Citi)"
-            placeholderTextColor={colors.ink3}
-            value={bankName}
-            onChangeText={setBankName}
-          />
-          {uploadResult && (
-            <View style={[styles.resultBanner, uploadResult.includes('failed') || uploadResult.includes('failed') ? styles.resultError : styles.resultOk]}>
-              <Text style={[styles.resultText, uploadResult.toLowerCase().includes('fail') ? { color: colors.accent } : { color: colors.teal }]}>
-                {uploadResult}
-              </Text>
-            </View>
-          )}
-          <Pressable
-            style={[styles.primaryBtn, uploading && styles.btnDisabled]}
-            onPress={handleUploadStatement}
-            disabled={uploading}
-          >
-            {uploading
-              ? <ActivityIndicator color="#fff" size="small" />
-              : <Text style={styles.primaryBtnText}>Upload PDF Statement</Text>
-            }
-          </Pressable>
-        </View>
-
         {/* About */}
         <View style={styles.section}>
           <Text style={styles.sectionLabel}>About</Text>
@@ -309,18 +249,6 @@ const styles = StyleSheet.create({
     letterSpacing: 0.8,
   },
   sectionSub: { fontSize: 12, color: colors.ink3, lineHeight: 17, marginBottom: spacing.sm },
-
-  bankInput: {
-    backgroundColor: '#fff',
-    borderWidth: 1,
-    borderColor: colors.paper3,
-    borderRadius: radius.sm,
-    paddingHorizontal: 12,
-    paddingVertical: 9,
-    fontSize: 13,
-    color: colors.ink,
-    marginBottom: spacing.sm,
-  },
 
   addBtn: {
     backgroundColor: colors.accent,

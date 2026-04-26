@@ -1,11 +1,10 @@
 import json
-import os
 import pytz
 import re
 import logging
 from datetime import datetime
 
-from fastapi import APIRouter, File, HTTPException, UploadFile
+from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from anthropic import Anthropic
 
@@ -167,26 +166,4 @@ def chat(req: ChatRequest):
 
     except Exception as e:
         log.exception("Chat error")
-        raise HTTPException(status_code=500, detail=str(e))
-
-
-@router.post("/transcribe")
-async def transcribe_audio(file: UploadFile = File(...)):
-    """Transcribe a voice recording to text using OpenAI Whisper."""
-    api_key = os.getenv("OPENAI_API_KEY")
-    if not api_key:
-        raise HTTPException(status_code=501, detail="OPENAI_API_KEY not configured")
-
-    try:
-        import openai
-        client = openai.OpenAI(api_key=api_key)
-        audio_bytes = await file.read()
-        # Whisper accepts m4a, mp3, wav, webm etc.
-        transcript = client.audio.transcriptions.create(
-            model="whisper-1",
-            file=(file.filename or "audio.m4a", audio_bytes),
-        )
-        return {"text": transcript.text}
-    except Exception as e:
-        log.exception("Transcription error")
         raise HTTPException(status_code=500, detail=str(e))

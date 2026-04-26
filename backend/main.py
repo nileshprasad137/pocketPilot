@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from routes import gmail, chat, analytics, transactions, statements
+from routes import gmail, chat, analytics, transactions
 import uvicorn
 
 app = FastAPI(title="PocketPilot API")
@@ -16,7 +16,6 @@ app.include_router(gmail.router,         prefix="/gmail",        tags=["gmail"])
 app.include_router(chat.router,          prefix="/chat",         tags=["chat"])
 app.include_router(analytics.router,     prefix="/analytics",    tags=["analytics"])
 app.include_router(transactions.router,  prefix="/transactions", tags=["transactions"])
-app.include_router(statements.router,    prefix="/statements",   tags=["statements"])
 
 
 @app.get("/health")

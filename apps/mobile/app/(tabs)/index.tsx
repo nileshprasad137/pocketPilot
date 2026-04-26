@@ -154,14 +154,6 @@ export default function DashboardScreen() {
   useEffect(() => { load(); }, [load]);
   const onRefresh = useCallback(() => { setRefreshing(true); load(); }, [load]);
 
-  if (loading) {
-    return (
-      <SafeAreaView style={styles.center} edges={['top']}>
-        <ActivityIndicator color={colors.accent} size="large" />
-      </SafeAreaView>
-    );
-  }
-
   const now = new Date();
   const greeting = now.getHours() < 12 ? 'Good morning' : now.getHours() < 17 ? 'Good afternoon' : 'Good evening';
   const daysLeft = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate() - now.getDate();
@@ -180,9 +172,17 @@ export default function DashboardScreen() {
           <Text style={styles.pageSub}>{monthLabel} · {daysLeft} days remaining</Text>
         </View>
 
-        {error && (
+        {loading && (
+          <View style={styles.loadingCard}>
+            <ActivityIndicator color={colors.accent} />
+            <Text style={styles.loadingText}>Loading your data…</Text>
+          </View>
+        )}
+
+        {error && !loading && (
           <View style={styles.errorBanner}>
             <Text style={styles.errorText}>{error}</Text>
+            <Text style={styles.errorHint}>Make sure the backend is running on {process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:8000'}</Text>
           </View>
         )}
 
@@ -254,7 +254,18 @@ export default function DashboardScreen() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.paper },
-  center: { flex: 1, backgroundColor: colors.paper, justifyContent: 'center', alignItems: 'center' },
+  loadingCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    backgroundColor: '#fff',
+    borderRadius: radius.md,
+    padding: spacing.md,
+    marginBottom: spacing.md,
+    borderWidth: 1,
+    borderColor: colors.paper3,
+  },
+  loadingText: { fontSize: 13, color: colors.ink3 },
 
   content: { paddingBottom: 32 },
 
@@ -271,7 +282,8 @@ const styles = StyleSheet.create({
     borderColor: colors.accent2,
     marginBottom: spacing.sm,
   },
-  errorText: { fontSize: 13, color: colors.accent },
+  errorText: { fontSize: 13, color: colors.accent, fontWeight: '600', marginBottom: 4 },
+  errorHint: { fontSize: 12, color: colors.ink3 },
 
   // Metric grid
   metricsGrid: {
