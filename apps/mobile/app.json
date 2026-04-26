@@ -30,6 +30,14 @@
     "scheme": "pocketpilot",
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "09e4f0ad-0d2a-4ca4-8d99-681e1f5fb489"
+      }
     }
   }
 }

@@ -21,6 +21,7 @@ env/
 !package-lock.json
 !tsconfig.json
 !app.json
+!eas.json
 !babel.config.js
 google_credentials.json
 client_secret*.json
