@@ -7,6 +7,7 @@ import {
   useFonts,
 } from '@expo-google-fonts/dm-serif-display';
 import { DMMono_400Regular, DMMono_500Medium } from '@expo-google-fonts/dm-mono';
+import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { colors } from '@/lib/theme';
 
@@ -17,8 +18,14 @@ export default function RootLayout() {
     DMMono_400Regular,
     DMMono_500Medium,
   });
+  const [timedOut, setTimedOut] = useState(false);
 
-  if (!loaded) {
+  useEffect(() => {
+    const t = setTimeout(() => setTimedOut(true), 3000);
+    return () => clearTimeout(t);
+  }, []);
+
+  if (!loaded && !timedOut) {
     return <View style={{ flex: 1, backgroundColor: colors.paper }} />;
   }
 
