@@ -131,3 +131,32 @@ export async function sendChat(message: string, history: Array<{ role: string; c
     history,
   });
 }
+
+export async function transcribeAudio(audioUri: string, mimeType = 'audio/m4a'): Promise<string> {
+  const form = new FormData();
+  form.append('file', { uri: audioUri, type: mimeType, name: 'recording.m4a' } as any);
+  const res = await fetch(`${BASE}/chat/transcribe`, { method: 'POST', body: form });
+  if (!res.ok) throw new Error(`Transcription failed: ${res.status}`);
+  const data = await res.json();
+  return data.text as string;
+}
+
+// ── Statements ───────────────────────────────────────────────────────────────
+
+export interface StatementResult {
+  imported: number;
+  duplicates: number;
+  errors: number;
+  total: number;
+  bank: string;
+}
+
+export async function uploadStatement(pdfUri: string, bank = ''): Promise<StatementResult> {
+  const form = new FormData();
+  form.append('file', { uri: pdfUri, type: 'application/pdf', name: 'statement.pdf' } as any);
+  form.append('user_id', USER_ID);
+  form.append('bank', bank);
+  const res = await fetch(`${BASE}/statements/upload`, { method: 'POST', body: form });
+  if (!res.ok) throw new Error(`Upload failed: ${res.status}`);
+  return res.json();
+}
