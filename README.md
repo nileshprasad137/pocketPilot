@@ -234,23 +234,151 @@ Full interactive docs at `http://localhost:8000/docs` when running locally.
 
 ---
 
-## Deploy to Railway
+## Self-hosting guide
+
+### Why this stack?
+
+| Service | Why |
+|---|---|
+| **Railway** | Zero-config Python deploys from a GitHub repo. Detects FastAPI automatically, handles HTTPS, and has a generous free trial. No Dockerfile needed. |
+| **Supabase** | Managed Postgres with a free tier that comfortably fits personal finance data. Built-in auth, row-level security, and a dashboard for inspecting data. |
+| **EAS Build (Expo)** | Builds Android APKs and iOS IPAs in the cloud without needing Xcode or Android Studio locally. Free tier covers ~30 builds/month. |
+| **Anthropic Claude** | Pay-per-token. Haiku (used for chat) is cheap enough for personal use; Sonnet (used for email parsing) is called only when regex fails. |
+
+---
+
+### Deploy the backend to Railway
+
+#### 1. Push your code to GitHub
+
+Railway deploys directly from a GitHub repo. If you haven't pushed yet:
 
 ```bash
-# Install Railway CLI
-npm install -g @railway/cli
-railway login
-railway init
-railway up
+git remote add origin https://github.com/your-username/pocketpilot.git
+git push -u origin main
 ```
 
-Set the same environment variables from `.env` in the Railway dashboard, then update:
+#### 2. Create a Railway project
 
-```env
-GMAIL_REDIRECT_URI=https://your-app.up.railway.app/gmail/callback
+1. Go to [railway.app](https://railway.app) and sign in with GitHub
+2. Click **New Project → Deploy from GitHub repo**
+3. Select your repository
+4. When the first deploy fails, click **Settings → Source → Root Directory** and set it to `backend`
+5. Redeploy — Railway will detect Python + FastAPI automatically via Railpack
+
+#### 3. Generate a public URL
+
+Settings → Networking → **Generate Domain**. You'll get a URL like `your-app.up.railway.app`.
+
+#### 4. Set environment variables
+
+Go to **Variables** tab and add:
+
+```
+ANTHROPIC_API_KEY        = sk-ant-...
+SUPABASE_URL             = https://xxxx.supabase.co
+SUPABASE_SERVICE_ROLE_KEY = eyJ...
+GMAIL_CLIENT_ID          = xxxx.apps.googleusercontent.com
+GMAIL_CLIENT_SECRET      = GOCSPX-...
+GMAIL_REDIRECT_URI       = https://your-app.up.railway.app/gmail/callback
 ```
 
-Update `EXPO_PUBLIC_API_URL` in the mobile app `.env` to point to your Railway URL.
+Railway redeploys automatically when you save variables.
+
+#### 5. Update Google Cloud Console
+
+Add your Railway URL as an authorised redirect URI:
+1. Google Cloud Console → Credentials → your OAuth client
+2. Add `https://your-app.up.railway.app/gmail/callback` to **Authorised redirect URIs**
+
+Verify the deployment:
+```bash
+curl https://your-app.up.railway.app/health
+# → {"status":"ok"}
+```
+
+---
+
+### Build the Android APK with EAS
+
+#### 1. Install EAS CLI and log in
+
+```bash
+npm install -g eas-cli
+eas login   # creates a free Expo account if you don't have one
+```
+
+#### 2. Set environment variables on EAS
+
+The mobile app's `.env` is gitignored and never reaches the build server. Set the variables on EAS directly:
+
+```bash
+cd apps/mobile
+eas env:create --scope project --name EXPO_PUBLIC_API_URL \
+  --value "https://your-app.up.railway.app" \
+  --visibility plaintext --environment preview
+
+eas env:create --scope project --name EXPO_PUBLIC_USER_ID \
+  --value "your-supabase-user-uuid" \
+  --visibility plaintext --environment preview
+```
+
+Find your user UUID in Supabase → Authentication → Users.
+
+#### 3. Build the APK
+
+```bash
+eas build -p android --profile preview
+```
+
+This uploads your code to Expo's build servers (~5-10 min). When done, you get a download link. Install the APK directly on your Android phone.
+
+---
+
+### Cost breakdown
+
+| Service | Free tier | Paid |
+|---|---|---|
+| Railway | $5 trial credit, then ~$5/month (Hobby) | Scales with usage |
+| Supabase | Free tier: 500MB DB, 2GB bandwidth | $25/month (Pro) |
+| EAS Build | 30 builds/month free | $99/month (Production) |
+| Anthropic | Pay per token | ~$0.80 per 1M Haiku tokens |
+
+**Realistic monthly cost for personal use:** $5–10/month (Railway Hobby + Anthropic API usage)
+
+Supabase free tier and EAS free tier are sufficient for personal use.
+
+#### How to reduce costs
+
+- **Railway**: The backend sleeps after inactivity on the free tier — first request after sleep takes ~15s. Acceptable for personal use. To avoid it, upgrade to Hobby ($5/mo).
+- **Anthropic**: Most chat queries use 2-4 Haiku API calls. At $0.80/M input tokens, 1000 chat messages costs < $1. Email parsing uses Sonnet only as a fallback — if regex covers your banks, Sonnet calls are rare.
+- **Supabase**: A year of personal transaction data is well under 100MB. Free tier has no practical limit for this use case.
+- **EAS Build**: After initial setup you rarely rebuild. 30 free builds/month is more than enough.
+
+---
+
+### Known hiccups and fixes
+
+**Railway doesn't detect the Python app**
+Root cause: Railway scans the repo root and finds no Python files. Fix: set the root directory to `backend` in Railway → Settings → Source.
+
+**Gmail OAuth redirect fails after deploy**
+The `GMAIL_REDIRECT_URI` must exactly match what's registered in Google Cloud Console. After getting your Railway URL, update both the Railway variable and the Google Cloud authorised redirect URI list.
+
+**App shows blank screen on first install**
+Two causes: (1) fonts fail to load from Google Fonts on slow connections — the app has a 3s timeout and falls back to system fonts; (2) the backend is cold-starting on Railway — the first request after a long idle period can take 15-20s.
+
+**"Network request failed" on Android**
+React Native 0.76's New Architecture `fetch` has compatibility issues with TLS 1.3 + HTTP/2 (Railway's stack). The app uses `XMLHttpRequest` instead which uses Android's older HTTP stack and works reliably.
+
+**EAS build fails with missing assets**
+The `assets/` folder (app icon, splash screen) must be committed to git. EAS builds from the repo, not your local filesystem.
+
+**EAS environment variables not baked into the APK**
+Variables in `.env` are gitignored and invisible to EAS. Always set them with `eas env:create` and verify with `eas env:list --environment preview` before building.
+
+**APK installs but all pages show errors**
+The API URL (`EXPO_PUBLIC_API_URL`) is baked in at build time. If you rebuild after changing the Railway URL, reinstall — old APKs continue pointing to the old URL.
 
 ---
 
