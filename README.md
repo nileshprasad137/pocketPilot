@@ -263,6 +263,7 @@ Areas that could use help:
 - Budget management UI
 - More AI agents 
 - Cost opimisation
+- Equity and investment tracking.
 
 ---
 
