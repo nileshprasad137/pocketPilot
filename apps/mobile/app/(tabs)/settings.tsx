@@ -208,7 +208,7 @@ export default function SettingsScreen() {
             <View style={styles.infoSep} />
             <InfoRow label="User ID" value={USER_ID.slice(0, 8) + '…'} />
             <View style={styles.infoSep} />
-            <InfoRow label="Backend" value="localhost:8000" />
+            <InfoRow label="Backend" value={(process.env.EXPO_PUBLIC_API_URL ?? 'localhost:8000').replace('https://', '')} />
           </View>
         </View>
       </ScrollView>

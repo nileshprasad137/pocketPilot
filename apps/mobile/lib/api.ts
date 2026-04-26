@@ -4,22 +4,14 @@ const BASE = process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:8000';
 // Find it in Supabase → Authentication → Users
 export const USER_ID = process.env.EXPO_PUBLIC_USER_ID ?? '';
 
-const TIMEOUT_MS = 30_000;
-
-function fetchTimeout(input: string, init?: RequestInit): Promise<Response> {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
-  return fetch(input, { ...init, signal: ctrl.signal }).finally(() => clearTimeout(timer));
-}
-
 async function get<T>(path: string): Promise<T> {
-  const res = await fetchTimeout(`${BASE}${path}`);
+  const res = await fetch(`${BASE}${path}`);
   if (!res.ok) throw new Error(`GET ${path} → ${res.status}`);
   return res.json();
 }
 
 async function post<T>(path: string, body?: unknown): Promise<T> {
-  const res = await fetchTimeout(`${BASE}${path}`, {
+  const res = await fetch(`${BASE}${path}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: body ? JSON.stringify(body) : undefined,
