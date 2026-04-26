@@ -62,10 +62,10 @@ export interface Insight {
 export interface MonthlySummary {
   month: string;
   total_spent: number;
-  total_credited: number;
-  net: number;
-  top_category: string;
-  transaction_count: number;
+  total_income: number;
+  net_saved: number;
+  savings_rate: number;
+  by_category: Record<string, number>;
 }
 
 // ── Gmail ────────────────────────────────────────────────────────────────────
@@ -96,7 +96,7 @@ export async function getSummary(month?: string) {
 }
 
 export async function getTrends(months = 6) {
-  return get<{ trends: Array<{ month: string; total: number; category_breakdown: Record<string, number> }> }>(
+  return get<{ trends: Array<{ month: string; spent: number; income: number }> }>(
     `/analytics/trends/${USER_ID}?months=${months}`
   );
 }

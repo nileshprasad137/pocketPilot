@@ -140,7 +140,7 @@ export default function DashboardScreen() {
         getInsights(),
       ]);
       setSummary(s);
-      setTrends(t.trends);
+      setTrends(t.trends.map(tr => ({ month: tr.month, total: tr.spent })));
       setRecent(txns.transactions);
       setInsights(ins.insights.slice(0, 2));
     } catch (e: unknown) {
@@ -192,23 +192,22 @@ export default function DashboardScreen() {
             <MetricCard
               label="Total spent"
               value={fmtFull(summary.total_spent)}
-              delta={`${summary.transaction_count} transactions`}
               accent
             />
             <MetricCard
               label="Income"
-              value={fmtFull(summary.total_credited)}
+              value={fmtFull(summary.total_income)}
               deltaGood
             />
             <MetricCard
               label="Net saved"
-              value={fmtFull(Math.abs(summary.net))}
-              delta={summary.net >= 0 ? 'You\'re ahead' : 'Overspent'}
-              deltaGood={summary.net >= 0}
+              value={fmtFull(Math.abs(summary.net_saved))}
+              delta={summary.net_saved >= 0 ? 'You\'re ahead' : 'Overspent'}
+              deltaGood={summary.net_saved >= 0}
             />
             <MetricCard
-              label="Top category"
-              value={summary.top_category ?? '—'}
+              label="Savings rate"
+              value={`${summary.savings_rate}%`}
             />
           </View>
         )}
