@@ -1,6 +1,6 @@
 # PocketPilot
 
-An open-source AI-native personal finance help desk. Connect your Gmail, and PocketPilot automatically reads bank transaction emails, parses them into structured data, and gives you a Claude-powered financial assistant that knows your actual numbers.
+An open-source AI-native personal finance help desk. Connect your Gmail, and PocketPilot automatically reads bank transaction emails, parses them into structured data, and gives you a AI-powered financial assistant that knows your actual numbers.
 
 ```
 Gmail → Parse → Supabase → Chat UI (Expo)
