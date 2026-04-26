@@ -4,7 +4,7 @@ const BASE = process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:8000';
 // Find it in Supabase → Authentication → Users
 export const USER_ID = process.env.EXPO_PUBLIC_USER_ID ?? '';
 
-const TIMEOUT_MS = 10_000;
+const TIMEOUT_MS = 30_000;
 
 function fetchTimeout(input: string, init?: RequestInit): Promise<Response> {
   const ctrl = new AbortController();
