@@ -1,23 +1,32 @@
 const BASE = process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:8000';
-
-// Set your Supabase user UUID here (or wire up proper auth)
-// Find it in Supabase → Authentication → Users
 export const USER_ID = process.env.EXPO_PUBLIC_USER_ID ?? '';
 
+function xhr<T>(method: string, url: string, body?: string): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const req = new XMLHttpRequest();
+    req.open(method, url);
+    req.setRequestHeader('Accept', 'application/json');
+    if (body) req.setRequestHeader('Content-Type', 'application/json');
+    req.onreadystatechange = () => {
+      if (req.readyState !== 4) return;
+      if (req.status >= 200 && req.status < 300) {
+        try { resolve(JSON.parse(req.responseText)); }
+        catch { reject(new Error('Invalid JSON')); }
+      } else {
+        reject(new Error(`${method} ${url} → ${req.status}`));
+      }
+    };
+    req.onerror = () => reject(new Error('Network error'));
+    req.send(body ?? null);
+  });
+}
+
 async function get<T>(path: string): Promise<T> {
-  const res = await fetch(`${BASE}${path}`);
-  if (!res.ok) throw new Error(`GET ${path} → ${res.status}`);
-  return res.json();
+  return xhr<T>('GET', `${BASE}${path}`);
 }
 
 async function post<T>(path: string, body?: unknown): Promise<T> {
-  const res = await fetch(`${BASE}${path}`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: body ? JSON.stringify(body) : undefined,
-  });
-  if (!res.ok) throw new Error(`POST ${path} → ${res.status}`);
-  return res.json();
+  return xhr<T>('POST', `${BASE}${path}`, body ? JSON.stringify(body) : undefined);
 }
 
 // ── Types ────────────────────────────────────────────────────────────────────
