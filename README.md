@@ -397,4 +397,4 @@ Areas that could use help:
 
 ## License
 
-MIT
+GPL
